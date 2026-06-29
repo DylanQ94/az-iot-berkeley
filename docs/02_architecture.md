@@ -62,4 +62,3 @@ No dedicated SQL pool, external tables, CETAS outputs, or Synapse Spark pools we
 - Silver contains clean and enriched records.
 - Gold contains analytics-ready dimensions and facts.
 - Synapse Serverless SQL provides a lightweight SQL serving layer without copying data.
-- Power BI is a future phase and is not included as completed work.

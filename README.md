@@ -4,7 +4,7 @@ End-to-end Azure Data Engineering portfolio project built around the Intel Berke
 
 The project implements a lakehouse-style analytics platform using Azure Data Factory, Azure Data Lake Storage Gen2, Azure Databricks, Delta Lake, Unity Catalog, and Azure Synapse Analytics Serverless SQL.
 
-> Current scope: ingestion, lakehouse processing, Gold analytical model, and Synapse Serverless SQL serving layer. Power BI is intentionally documented as a future phase and is not included as completed work.
+> Current scope: ingestion, lakehouse processing, Gold analytical model, and Synapse Serverless SQL serving layer.
 
 ## Architecture Summary
 
@@ -27,7 +27,6 @@ flowchart LR
 | Processing | Azure Databricks | Completed | Parse, validate, enrich, and model data using PySpark and Delta Lake. |
 | Governance | Unity Catalog | Completed | Organize lakehouse tables into governed catalog and schemas. |
 | Serving | Synapse Serverless SQL | Completed | Expose curated Gold Delta folders through SQL views. |
-| Reporting | Power BI | Pending | Future reporting and dashboard layer. |
 
 ## Data Sources
 
@@ -60,21 +59,15 @@ az-iot-berkeley-repo/
 │   ├── 04_databricks_processing.md
 │   ├── 05_synapse_serving_layer.md
 │   ├── 06_data_model.md
-│   ├── 07_results_and_conclusions.md
-│   ├── 08_pending_powerbi.md
-│   └── 09_repository_upload_checklist.md
+│   └── 07_results_and_conclusions.md
 ├── adf/
-│   ├── README.md
-│   ├── EXPORT_INSTRUCTIONS.md
 │   ├── linked_services/
 │   ├── datasets/
 │   └── pipelines/
 ├── databricks/
-│   ├── README.md
 │   ├── EXPORT_INSTRUCTIONS.md
 │   └── notebooks/
 ├── synapse/
-│   ├── README.md
 │   └── sql/
 │       ├── 01_create_database.sql
 │       ├── 02_create_external_access.sql
@@ -107,23 +100,3 @@ Facts:
 - `dbo.vw_fact_sensor_hourly`
 - `dbo.vw_fact_sensor_daily`
 - `dbo.vw_fact_sensor_health`
-
-## What Was Intentionally Excluded
-
-- Daily ADF trigger, because the source files are static.
-- Heavy transformations in ADF.
-- Persistent operational log tables without a clear purpose.
-- Synapse external tables.
-- Synapse CETAS outputs.
-- Dedicated SQL pools.
-- Synapse Spark pools.
-- Completed Power BI dashboards.
-
-## Pending Confirmation
-
-- Final Synapse workspace name.
-- Final Synapse workspace region.
-- Exact Azure RBAC role assigned to the Synapse Managed Identity.
-- Final numeric results from all Synapse validation queries.
-- Actual exported ADF JSON artifacts from the Azure portal.
-- Actual exported Databricks notebooks from the workspace.

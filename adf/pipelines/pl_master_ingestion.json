@@ -1,0 +1,178 @@
+{
+    "name": "pl_master_ingestion",
+    "properties": {
+        "activities": [
+            {
+                "name": "getmeta_sensor_readings_file",
+                "type": "GetMetadata",
+                "dependsOn": [],
+                "policy": {
+                    "timeout": "0.12:00:00",
+                    "retry": 0,
+                    "retryIntervalInSeconds": 30,
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "dataset": {
+                        "referenceName": "ds_adls_binary_file_param",
+                        "type": "DatasetReference",
+                        "parameters": {
+                            "p_file_system": {
+                                "value": "@pipeline().parameters.p_file_system",
+                                "type": "Expression"
+                            },
+                            "p_directory": "@concat('landing/sensor_readings/ingest_date=', variables('v_ingest_date'))",
+                            "p_file_name": {
+                                "value": "data.txt.gz",
+                                "type": "Expression"
+                            }
+                        }
+                    },
+                    "fieldList": [
+                        "exists",
+                        "itemName",
+                        "lastModified",
+                        "lastModified"
+                    ],
+                    "storeSettings": {
+                        "type": "AzureBlobFSReadSettings",
+                        "recursive": true,
+                        "enablePartitionDiscovery": false
+                    },
+                    "formatSettings": {
+                        "type": "BinaryReadSettings"
+                    }
+                }
+            },
+            {
+                "name": "set_v_ingest_date",
+                "type": "SetVariable",
+                "dependsOn": [],
+                "policy": {
+                    "secureOutput": false,
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "variableName": "v_ingest_date",
+                    "value": {
+                        "value": "@if(\n    equals(pipeline().parameters.p_ingest_date, ''),\n    formatDateTime(utcNow(), 'yyyy-MM-dd'),\n    pipeline().parameters.p_ingest_date\n)",
+                        "type": "Expression"
+                    }
+                }
+            },
+            {
+                "name": "exec_pl_ingest_sensor_readings",
+                "type": "ExecutePipeline",
+                "dependsOn": [
+                    {
+                        "activity": "set_v_ingest_date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "pl_ingest_sensor_readings",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true,
+                    "parameters": {
+                        "p_ingest_date": {
+                            "value": "@variables('v_ingest_date')",
+                            "type": "Expression"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "exec_pl_ingest_sensor_metadata",
+                "type": "ExecutePipeline",
+                "dependsOn": [
+                    {
+                        "activity": "set_v_ingest_date",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "pl_ingest_sensor_metadata",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true,
+                    "parameters": {
+                        "p_ingest_date": {
+                            "value": "@variables('v_ingest_date')",
+                            "type": "Expression"
+                        }
+                    }
+                }
+            },
+            {
+                "name": "exec_pl_validate_landing_files",
+                "type": "ExecutePipeline",
+                "dependsOn": [
+                    {
+                        "activity": "exec_pl_ingest_sensor_metadata",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    },
+                    {
+                        "activity": "exec_pl_ingest_sensor_readings",
+                        "dependencyConditions": [
+                            "Succeeded"
+                        ]
+                    }
+                ],
+                "policy": {
+                    "secureInput": false
+                },
+                "userProperties": [],
+                "typeProperties": {
+                    "pipeline": {
+                        "referenceName": "pl_ingest_sensor_readings",
+                        "type": "PipelineReference"
+                    },
+                    "waitOnCompletion": true,
+                    "parameters": {
+                        "p_ingest_date": {
+                            "value": "@variables('v_ingest_date')",
+                            "type": "Expression"
+                        }
+                    }
+                }
+            }
+        ],
+        "parameters": {
+            "p_ingest_date": {
+                "type": "string"
+            },
+            "p_file_system": {
+                "type": "string",
+                "defaultValue": "iot-berkeley-lab"
+            }
+        },
+        "variables": {
+            "v_ingest_date": {
+                "type": "String"
+            }
+        },
+        "annotations": [],
+        "lastPublishTime": "2026-06-10T17:56:07Z"
+    },
+    "type": "Microsoft.DataFactory/factories/pipelines"
+}

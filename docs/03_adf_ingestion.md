@@ -101,20 +101,6 @@ If any validation fails, the pipeline raises a controlled failure using a Fail a
 
 ADF does not validate the internal schema of the files because they are copied as binary files. Schema parsing and data quality validation are intentionally handled in the downstream processing layer.
 
-## Issues Resolved
-
-During development, a few important issues were identified and fixed:
-
-1. A folder was initially created using a literal dynamic expression instead of an evaluated date value. This was fixed by passing dynamic values correctly through pipeline parameters using ADF dynamic content.
-2. The ingestion date variable initially returned null when the date parameter was empty. The expression was corrected to use `empty()` so it handles both null and empty string values.
-3. The source `.txt` files were confirmed to have no headers. This does not affect the ADF phase because files are copied as binary objects.
-
-## Trigger Decision
-
-A daily trigger was considered but intentionally not implemented. The source files are static, so a scheduled daily ingestion would repeatedly copy the same data without adding real value.
-
-For this project phase, the ingestion workflow is executed manually through `pl_master_ingestion`.
-
 ## Final Status
 
 The Azure Data Factory ingestion phase is complete.
@@ -130,12 +116,3 @@ Completed items:
 - Master ingestion pipeline created and tested.
 - Dynamic ingestion date handling fixed and validated.
 - Basic error handling implemented and tested.
-
-Intentionally excluded from this phase:
-
-- Daily trigger.
-- Heavy transformations.
-- Schema parsing.
-- Data Flows.
-- Custom ADLS logging.
-- Downstream processing orchestration.

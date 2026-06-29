@@ -160,10 +160,3 @@ Key design decisions:
 The Synapse Serverless SQL phase was completed as a lightweight serving layer over the Gold data stored in ADLS Gen2.
 
 The final output of this phase is a set of SQL views that expose curated IoT sensor dimensions and facts for analytical consumption.
-
-## Pending Confirmation
-
-- Final Synapse workspace name.
-- Final Synapse workspace region.
-- Exact Azure RBAC role assigned to the Synapse Managed Identity.
-- Final numeric results from all validation queries.
