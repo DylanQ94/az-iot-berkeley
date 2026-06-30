@@ -61,7 +61,32 @@ This avoided creating separate datasets for each source file and destination fol
 
 ## Pipelines
 
-The ADF ingestion workflow was implemented using four pipelines:
+The ADF ingestion workflow was implemented using the follow pipelines:
+
+```text
+pl_ingest_sensor_readings:
+```
+
+![ADF pl_ingest_sensor_readings](../assets/images/pl_ingest_sensor_readings.png)
+
+```text
+pl_ingest_sensor_metadata:
+```
+
+![ADF pl_ingest_sensor_readings](../assets/images/pl_ingest_sensor_metadata.png)
+
+```text
+pl_validate_landing_files:
+```
+
+![ADF pl_ingest_sensor_readings](../assets/images/pl_validate_landing_files.png)
+
+```text
+pl_master_ingestion:
+```
+
+![ADF pl_ingest_sensor_readings](../assets/images/pl_master_ingestion.png)
+
 
 | Pipeline | Purpose |
 | --- | --- |
@@ -69,8 +94,6 @@ The ADF ingestion workflow was implemented using four pipelines:
 | `pl_ingest_sensor_metadata` | Copies `mote_locs.txt` into the sensor metadata landing folder. |
 | `pl_validate_landing_files` | Validates that both files exist in ADLS and have a size greater than zero. |
 | `pl_master_ingestion` | Orchestrates both ingestion pipelines and runs the landing validation pipeline. |
-
-The master pipeline is the main entry point for executing the ADF ingestion workflow.
 
 ## Landing Zone Output
 

@@ -2,18 +2,7 @@
 
 ## High-Level Architecture
 
-```mermaid
-flowchart LR
-    A[Public HTTP Source\ndata.txt.gz and mote_locs.txt] --> B[Azure Data Factory]
-    B --> C[ADLS Gen2 Landing]
-    C --> D[Azure Databricks]
-    D --> E[Bronze Delta Tables]
-    E --> F[Silver Delta Tables]
-    F --> G[Gold Delta Tables]
-    G --> H[Azure Synapse Serverless SQL]
-    H --> I[SQL Views]
-    I --> J[Future BI / Analytics]
-```
+![ADF pl_ingest_sensor_readings](../assets/images/extended_architecture_diagram_project.png)
 
 ## Layer Responsibilities
 
@@ -51,8 +40,6 @@ Landing → Bronze → Silver → Gold
 ### Serving Layer
 
 Azure Synapse Analytics Serverless SQL reads the Gold Delta folders directly from ADLS Gen2 and exposes them through SQL views.
-
-No dedicated SQL pool, external tables, CETAS outputs, or Synapse Spark pools were created.
 
 ## Design Decisions
 

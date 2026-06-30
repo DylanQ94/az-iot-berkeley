@@ -118,7 +118,7 @@ OPENROWSET(
 | `dbo.vw_fact_sensor_daily` | View | Created and validated |
 | `dbo.vw_fact_sensor_health` | View | Created and validated |
 
-No external tables, CETAS objects, dedicated SQL pools, or Synapse Spark pools were created for this phase.
+
 
 ## Validation Queries
 

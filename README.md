@@ -1,5 +1,8 @@
 # Az-IOT-Berkeley — IoT Berkeley Lab Analytics Platform
 
+> **Note:** This is a self-directed learning project created to practice and demonstrate Azure Data Engineering concepts using a public IoT dataset. It is not based on a real business implementation or production environment.
+
+
 End-to-end Azure Data Engineering portfolio project built around the Intel Berkeley Lab IoT sensor dataset.
 
 The project implements a lakehouse-style analytics platform using Azure Data Factory, Azure Data Lake Storage Gen2, Azure Databricks, Delta Lake, Unity Catalog, and Azure Synapse Analytics Serverless SQL.
@@ -8,15 +11,9 @@ The project implements a lakehouse-style analytics platform using Azure Data Fac
 
 ## Architecture Summary
 
-```mermaid
-flowchart LR
-    A[Public HTTP Source\nIntel Berkeley Lab IoT files] --> B[Azure Data Factory\nIngestion and basic validation]
-    B --> C[ADLS Gen2\nLanding Zone]
-    C --> D[Azure Databricks\nPySpark + Delta Lake]
-    D --> E[ADLS Gen2\nBronze / Silver / Gold]
-    E --> F[Azure Synapse Analytics\nServerless SQL Views]
-    F --> G[Future Analytical Consumption]
-```
+![ADF pl_ingest_sensor_readings](assets/images/architecture_diagram_project.png)
+
+For a detailed architecture diagram please check - [02 Architecture](docs/02_architecture.md).
 
 ## Implemented Layers
 

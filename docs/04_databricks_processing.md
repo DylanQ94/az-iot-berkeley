@@ -30,8 +30,6 @@ silver
 gold
 ```
 
-A separate `logs` schema was intentionally not created because persistent operational logs were not required for this project. Data quality checks were executed in a dedicated notebook and displayed as temporary validation results.
-
 The physical data is stored in ADLS Gen2 under the following base path:
 
 ```text
@@ -96,8 +94,6 @@ The Bronze layer includes only technical metadata with a clear purpose:
 * `source_file_path`: keeps lineage to the original ADLS file.
 * `ingestion_timestamp`: records when Databricks processed the file.
 * `record_hash`: provides a stable fingerprint for duplicate detection and reprocessing.
-
-The `source_file_name` column was intentionally not created because it is already contained in `source_file_path`.
 
 #### 02_bronze_to_silver
 
@@ -392,18 +388,3 @@ dim_date.date_key 1 → * fact_sensor_daily.date_key
 dim_date.date_key 1 → * fact_sensor_health.date_key
 dim_mote.mote_id 1 → * fact_sensor_health.mote_id
 ```
-
-### Design Principles Applied
-
-The Databricks phase followed these design principles:
-
-* Keep notebooks simple, readable and well documented.
-* Use clear Bronze, Silver and Gold separation.
-* Preserve raw data in Bronze.
-* Perform parsing, typing and validation in Silver.
-* Keep Gold focused on analytics.
-* Avoid columns without a clear purpose.
-* Avoid persistent logs when they do not add value.
-* Use Delta Lake for reliable lakehouse tables.
-* Use Unity Catalog for governed table organization.
-* Keep the implementation suitable for learning, portfolio documentation and future serving through SQL views.

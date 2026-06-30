@@ -21,8 +21,6 @@ The current project scope includes:
 - Unity Catalog organization.
 - Synapse Serverless SQL views over the Gold Delta folders.
 
-Power BI is planned as a future phase and is not documented as completed work.
-
 ## Source Files
 
 | Source File | Description |

@@ -3,50 +3,6 @@
     "properties": {
         "activities": [
             {
-                "name": "getmeta_sensor_readings_file",
-                "type": "GetMetadata",
-                "dependsOn": [],
-                "policy": {
-                    "timeout": "0.12:00:00",
-                    "retry": 0,
-                    "retryIntervalInSeconds": 30,
-                    "secureOutput": false,
-                    "secureInput": false
-                },
-                "userProperties": [],
-                "typeProperties": {
-                    "dataset": {
-                        "referenceName": "ds_adls_binary_file_param",
-                        "type": "DatasetReference",
-                        "parameters": {
-                            "p_file_system": {
-                                "value": "@pipeline().parameters.p_file_system",
-                                "type": "Expression"
-                            },
-                            "p_directory": "@concat('landing/sensor_readings/ingest_date=', variables('v_ingest_date'))",
-                            "p_file_name": {
-                                "value": "data.txt.gz",
-                                "type": "Expression"
-                            }
-                        }
-                    },
-                    "fieldList": [
-                        "exists",
-                        "itemName",
-                        "lastModified",
-                        "lastModified"
-                    ],
-                    "storeSettings": {
-                        "type": "AzureBlobFSReadSettings",
-                        "recursive": true,
-                        "enablePartitionDiscovery": false
-                    },
-                    "formatSettings": {
-                        "type": "BinaryReadSettings"
-                    }
-                }
-            },
-            {
                 "name": "set_v_ingest_date",
                 "type": "SetVariable",
                 "dependsOn": [],
